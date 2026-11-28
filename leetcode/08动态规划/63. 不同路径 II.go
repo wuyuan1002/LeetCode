@@ -13,10 +13,6 @@ package main
 // 因为障碍物的阻挡，所以在障碍物处的走法个数为0，表示计算障碍物下方和右侧的走法时，不能从障碍物处过去
 // dp[i][j] = dp[i][j-1] + dp[i-1][j]
 func uniquePathsWithObstacles(obstacleGrid [][]int) int {
-	if obstacleGrid == nil || len(obstacleGrid) == 0 {
-		return 0
-	}
-
 	// 构造dp数组
 	dp := make([][]int, len(obstacleGrid))
 	for i := 0; i < len(obstacleGrid); i++ {
@@ -77,6 +73,7 @@ func uniquePathsWithObstacles1(obstacleGrid [][]int) int {
 				dp[j] = 0
 			} else if j == 0 {
 				// 当前行的第一列 -- 始终等于前一行第一列的值，因为第一列只能从前一行向下移动过来
+				// 必须是先判断了障碍物后再判断是否为第一列，否则当前行第一列为障碍物时其后面的行的第一列的走法个数将不是0
 				dp[j] = dp[j]
 			} else {
 				// 当前行第j列的走法个数 == 前一行第j列的走法个数(dp[j]) + 当前行前一列的走法个数(dp[j-1])
@@ -87,5 +84,5 @@ func uniquePathsWithObstacles1(obstacleGrid [][]int) int {
 	}
 
 	// 遍历完后，dp数组存的就是最后一行每一列的走法个数，返回最后一列的走法个数
-	return dp[len(obstacleGrid[0])-1]
+	return dp[len(dp)-1]
 }
