@@ -7,11 +7,10 @@ package main
 // 说明：每次只能向下或者向右移动一步。
 
 // minPathSum .
-// 当前位置的最小和取决于我的上面和左面位置的最小和
+// 当前位置的最小和取决于其上面和左面位置的最小和
 // dp[i][j]表示grid[i][j]位置的最小路径和
 // dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])
 func minPathSum(grid [][]int) int {
-
 	// 构造dp数组 -- dp[i][j]表示grid[i][j]位置的最小路径和
 	dp := make([][]int, len(grid))
 	for i := range dp {
@@ -34,7 +33,7 @@ func minPathSum(grid [][]int) int {
 	}
 
 	// 返回最后一个坐标的最小路径和
-	return dp[len(grid)-1][len(grid[0])-1]
+	return dp[len(dp)-1][len(dp[0])-1]
 }
 
 // minPathSum1 .
@@ -47,7 +46,6 @@ func minPathSum(grid [][]int) int {
 // dp[j]表示grid第i行各个位置j（即grid[i][j]）的最小路径和
 // dp[j] = grid[i][j] + min(dp[j], dp[j - 1])
 func minPathSum1(grid [][]int) int {
-
 	dp := make([]int, len(grid[0]))
 
 	// 开始dp，逐个计算每个坐标的最小路径和
@@ -64,5 +62,5 @@ func minPathSum1(grid [][]int) int {
 	}
 
 	// 返回最后一行最后一列的坐标的最小路径和
-	return dp[len(grid[0])-1]
+	return dp[len(dp)-1]
 }

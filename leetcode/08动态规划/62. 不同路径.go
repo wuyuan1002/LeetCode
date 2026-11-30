@@ -12,10 +12,6 @@ package main
 // 到达某一个位置的走法 == 它上面位置的走法个数 + 左面位置的走法个数
 // dp[i][j] = dp[i][j-1] + dp[i-1][j]
 func uniquePaths(m int, n int) int {
-	if m <= n || n <= 0 {
-		return 0
-	}
-
 	// 构造dp数组
 	dp := make([][]int, m)
 	for i := 0; i < m; i++ {
@@ -48,10 +44,6 @@ func uniquePaths(m int, n int) int {
 // dp[j]表示在某一行第j个位置的走法个数
 // dp[j] = dp[j] + dp[j - 1]
 func uniquePaths1(m int, n int) int {
-	if m <= 0 || n <= 0 {
-		return 0
-	}
-
 	// 构造dp数组 -- dp数组记录的是前一行每个位置的走法个数
 	dp := make([]int, n)
 
