@@ -10,22 +10,19 @@ package main
 // maxProfit .
 // 因为股票只能买卖一次，那么贪心的想法很自然就是取左侧最小值，取右侧最大值，两者的差值就是最大利润
 func maxProfit(prices []int) int {
-	if len(prices) < 2 {
-		return 0
-	}
-
 	// 最小成本、最大利润
-	minCost, result := prices[0], 0
+	minCost, maxResult := prices[0], 0
 
-	// 遍历每天的股票，更新最小成本并计算最大利润
-	for _, price := range prices {
-		if price < minCost {
-			minCost = price
+	// 遍历后面每一天的股票价格，计算最大利润或者更新最小成本
+	for i := 1; i < len(prices); i++ {
+		if prices[i] > minCost {
+			// 价格大于之前的最小成本 -- 计算最大利润
+			maxResult = max(maxResult, prices[i]-minCost)
 		} else {
-			result = max(result, price-minCost)
+			// 价格小于之前的最小成本 -- 更新最小成本，确保后面的天数中可以获取到更大的利润
+			minCost = prices[i]
 		}
 	}
 
-	// 返回最大利润
-	return result
+	return maxResult
 }
