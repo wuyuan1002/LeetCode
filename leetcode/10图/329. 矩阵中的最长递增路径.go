@@ -17,6 +17,7 @@ func longestIncreasingPath(matrix [][]int) int {
 		store[i] = make([]int, len(matrix[0]))
 	}
 
+	// 遍历二维数组，计算从每个位置 [i, j] 出发的最长递增路径，并更新全局的最长递增路径
 	result := 0
 	for i := range matrix {
 		for j := range matrix[0] {
