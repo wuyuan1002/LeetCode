@@ -15,7 +15,7 @@ import "math"
 // 左子树和右子树都是二叉搜索树
 
 // findMode .
-// 1. 普通二叉树：前中后序比那里二叉树，用map记录每个元素出现的次数，然后返回出现次数最多的元素
+// 1. 普通二叉树：前中后序遍历二叉树，用map记录每个元素出现的次数，然后返回出现次数最多的元素
 // 2. 二叉搜索树：中序遍历是递增的，所以相同元素都是相邻出现的，可以在中序遍历过程中统计出现次数最多的元素
 func findMode(root *TreeNode) []int {
 	count, maxCount := 0, 0
@@ -26,6 +26,8 @@ func findMode(root *TreeNode) []int {
 }
 
 // dfsFindMode 中序遍历二叉搜索树，统计出现次数最多的数字
+// node: 当前节点
+// preVal: 前一个节点的值
 // count: 当前节点数字出现的次数
 // maxCount: 当前结果集中的众数出现的次数
 // result: 总结果集
@@ -45,7 +47,7 @@ func dfsFindMode(node *TreeNode, preVal *int, count, maxCount *int, result *[]in
 		*count++
 	}
 
-	// 标记当前节点为已遍历
+	// 标记当前节点为下一个节点的前一个节点
 	*preVal = node.Val
 
 	if *count == *maxCount {
