@@ -16,7 +16,7 @@ package main
 // 同 leetcode 200、797
 //
 // 遍历每一个城市，之后深度访问该城市能到达的所有城市，同时使用visited记录城市是否已被访问，并累加省份数量
-// isConnected是一个 n x n 的矩阵，isConnected[i] 记录与 城市i 相连的所有城市，len(isConnected) 表示城市数量
+// isConnected是一个 n x n 的矩阵，isConnected[i] 记录了与 城市i 相连的所有城市，len(isConnected) 表示城市数量
 func findCircleNum(isConnected [][]int) int {
 	// 总结果 -- 省份数量
 	result := 0
