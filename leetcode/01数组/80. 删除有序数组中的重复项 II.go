@@ -24,7 +24,7 @@ func removeDuplicates80(nums []int) int {
 	for r < len(nums) {
 		// 若当前右指针指向的数字与左指针左侧前2位数字不一致，说明这个数字出现没超过2次，将其赋值给左指针所指位置并将左指针向右移动一位
 		if nums[r] != nums[l-2] {
-			nums[l] = nums[r]
+			nums[l], nums[r] = nums[r], nums[l]
 			l++
 		}
 
