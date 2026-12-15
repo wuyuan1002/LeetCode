@@ -37,11 +37,3 @@ func minSubArrayLen(target int, nums []int) int {
 	}
 	return minLen
 }
-
-// min 求最小值
-func min(a, b int) int {
-	if a <= b {
-		return a
-	}
-	return b
-}
