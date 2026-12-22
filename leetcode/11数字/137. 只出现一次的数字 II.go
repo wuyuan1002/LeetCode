@@ -17,13 +17,13 @@ func singleNumber137(nums []int) int {
 	// 因为是32位数字，所以遍历每个数字的32位，求数组中对应位的1出现的次数
 	for i := 0; i < 32; i++ {
 		// 遍历数组，求出数组中所有数字在第i位上为1的个数
-		total := int32(0)
+		count := int32(0)
 		for _, num := range nums {
-			total += int32(num) >> i & 1
+			count += int32(num) >> i & 1
 		}
 
 		// 若第i位1出现的次数与3取余后为1，说明只出现一次的数字在该位为1，将结果的该位置为1 -- 在第i位出现1的次数，只能是1、3、4次，与3取余后只能是0和1
-		if total%3 == 1 {
+		if count%3 == 1 {
 			result |= 1 << i
 		}
 	}
