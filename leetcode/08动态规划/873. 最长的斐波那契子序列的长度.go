@@ -12,7 +12,7 @@ package main
 // 而不改变其余元素的顺序。例如， [3, 5, 8] 是 [3, 4, 5, 6, 7, 8] 的一个子序列）
 
 // lenLongestFibSubseq .
-// 根据题意可知，斐波那契子序列的长度至少为3，因此对于下标满足条件 k < i < j 的三个下标：
+// 根据斐波那契子序列的定义可知，斐波那契子序列的长度至少为3，因此对于下标满足条件 k < i < j 的三个下标：
 //
 // dp[i][j]表示以arr[i]为倒数第二位，arr[j]为最后一位的最长斐波那契子序列长度
 // dp[i][j] = max(dp[k][i]+1, 3) -- 当数组中存在下标k可以与i和j构成斐波那契数列时，即存在下标k满足 arr[k] + arr[i] == arr[j]
@@ -41,7 +41,7 @@ func lenLongestFibSubseq(arr []int) int {
 			// 若数组中存在下标k满足k < i < j，且arr[k] + arr[i] == arr[j]
 			if k, ok := hash[arr[j]-arr[i]]; ok && k < i {
 				// 更新dp数组，既然arr[k]可以作为以arr[i]和arr[j]结尾的斐波那契数列的元素，
-				// 那么以arr[i]和arr[j]结尾的斐波那契数列长度就等于max(以arr[k]和arr[i]结尾的斐波那契数列长度 + 1, 3)
+				// 那么以arr[i]和arr[j]结尾的斐波那契数列长度就等于 max(以arr[k]和arr[i]结尾的斐波那契数列长度 + 1, 3)
 				dp[i][j] = max(dp[k][i]+1, 3)
 
 				// 更新最长的数列长度
